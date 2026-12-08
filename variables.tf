@@ -68,6 +68,17 @@ variable "vpn_site_connections" {
     remote_vpn_site_name      = string
     internet_security_enabled = optional(bool)
 
+    # Optional routing configuration. When omitted Azure (or routing intent) manages association/propagation.
+    routing = optional(object({
+      associated_route_table_id = string
+      propagated_route_table = optional(object({
+        route_table_ids = list(string)
+        labels          = optional(list(string))
+      }))
+      inbound_route_map_id  = optional(string)
+      outbound_route_map_id = optional(string)
+    }))
+
     vpn_links = list(object({
       name = string
       # Index of the link on the vpn gateway
