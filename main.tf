@@ -123,6 +123,25 @@ resource "azurerm_vpn_gateway_connection" "this" {
   remote_vpn_site_id        = azurerm_vpn_site.this[each.value.remote_vpn_site_name].id
   internet_security_enabled = try(each.value.internet_security_enabled, null)
 
+  dynamic "routing" {
+    for_each = each.value.routing != null ? [each.value.routing] : []
+
+    content {
+      associated_route_table = routing.value.associated_route_table_id
+      inbound_route_map_id   = routing.value.inbound_route_map_id
+      outbound_route_map_id  = routing.value.outbound_route_map_id
+
+      dynamic "propagated_route_table" {
+        for_each = routing.value.propagated_route_table != null ? [routing.value.propagated_route_table] : []
+
+        content {
+          route_table_ids = propagated_route_table.value.route_table_ids
+          labels          = propagated_route_table.value.labels
+        }
+      }
+    }
+  }
+
   dynamic "vpn_link" {
     for_each = each.value.vpn_links != null && length(each.value.vpn_links) > 0 ? each.value.vpn_links : []
 
