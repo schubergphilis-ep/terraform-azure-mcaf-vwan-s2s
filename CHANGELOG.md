@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.5.0](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/compare/v0.4.0...v0.5.0) (2026-12-09)
+
+
+### 🚀 Features
+
+* add routing and route map support to VPN gateway connections ([#2](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/issues/2)) ([2848fbf](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/commit/2848fbf9050f27156660a4363ad9ded9bf613450))
+
 ## [0.4.0](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/compare/v0.3.0...v0.4.0) (2026-05-08)
 
 
@@ -39,4 +46,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Fix variable references within vpn_link ([#4](https://github.com/schubergphilis/terraform-azure-mcaf-vwan-s2s/pull/4)) ([151e4dd](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/commit/151e4ddf3c10c3193205280506946ab9ce8322b0))
 
 ## 0.1.0 (2025-01-13)
-
