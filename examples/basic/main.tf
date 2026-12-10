@@ -40,8 +40,8 @@ module "s2svpn" {
       # bgp_settings = {
       #   asn                            = 65515
       #   peer_weight                    = 0
-      #   instance_0_bgp_peering_address = "169.254.0.1"
-      #   instance_1_bgp_peering_address = "169.254.0.2"
+      #   instance_0_bgp_peering_address = ["169.254.0.1"]
+      #   instance_1_bgp_peering_address = ["169.254.0.2"]
       # }
     }
   }

@@ -28,15 +28,15 @@ resource "azurerm_vpn_gateway" "this" {
       asn         = bgp_settings.value.asn
       peer_weight = bgp_settings.value.peer_weight
       dynamic "instance_0_bgp_peering_address" {
-        for_each = bgp_settings.value.instance_0_bgp_peering_address != null ? [bgp_settings.value.instance_0_bgp_peering_address] : []
+        for_each = length(bgp_settings.value.instance_0_bgp_peering_address) > 0 ? [bgp_settings.value.instance_0_bgp_peering_address] : []
         content {
-          custom_ips = [instance_0_bgp_peering_address.value]
+          custom_ips = instance_0_bgp_peering_address.value
         }
       }
       dynamic "instance_1_bgp_peering_address" {
-        for_each = bgp_settings.value.instance_1_bgp_peering_address != null ? [bgp_settings.value.instance_1_bgp_peering_address] : []
+        for_each = length(bgp_settings.value.instance_1_bgp_peering_address) > 0 ? [bgp_settings.value.instance_1_bgp_peering_address] : []
         content {
-          custom_ips = [instance_1_bgp_peering_address.value]
+          custom_ips = instance_1_bgp_peering_address.value
         }
       }
     }

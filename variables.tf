@@ -34,8 +34,8 @@ variable "vpn_gateways" {
     virtual_hub_id     = string
     bgp_settings = optional(object({
       asn                            = number
-      instance_0_bgp_peering_address = optional(string)
-      instance_1_bgp_peering_address = optional(string)
+      instance_0_bgp_peering_address = optional(list(string), [])
+      instance_1_bgp_peering_address = optional(list(string), [])
       peer_weight                    = number
     }))
   }))
