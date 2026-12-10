@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.0](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/compare/v0.5.0...v1.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* callers passing a string must pass a list, e.g. ["169.254.21.5"].
+
+### 🚀 Features
+
+* accept a list of custom BGP IPs per VPN gateway instance ([#4](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/issues/4)) ([c7a67ec](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/commit/c7a67ec469086cd481fdf511509c97064a857c7b))
+
 ## [0.5.0](https://github.com/schubergphilis-ep/terraform-azure-mcaf-vwan-s2s/compare/v0.4.0...v0.5.0) (2026-12-09)
 
 
